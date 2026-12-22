@@ -1,0 +1,186 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+  --font-sans: "DM Sans", system-ui, -apple-system, sans-serif;
+  --color-midnight: #0E0C0F;
+  --color-obsidian: #18141B;
+  --color-obsidian-soft: #211B24;
+  --color-hairline: #322937;
+  --color-ivory: #F4EFEA;
+  --color-parchment: #F6F0E6;
+  --color-ink: #221C19;
+  --color-champagne: #D9B675;
+  --color-champagne-soft: #E9CE99;
+  --color-garnet: #B84A5E;
+  --color-garnet-deep: #8A2F42;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: #0E0C0F;
+    color: #F4EFEA;
+    font-family: var(--font-sans);
+  }
+
+  body {
+    overflow-x: hidden;
+    background-color: #0E0C0F;
+    min-height: 100vh;
+  }
+
+  button,
+  a,
+  input,
+  textarea,
+  select {
+    font-family: inherit;
+  }
+
+  :focus-visible {
+    outline: 2px solid #D9B675;
+    outline-offset: 2px;
+  }
+}
+
+/* Subtle 35mm cinema edge vignette */
+.cinema-grain {
+  background: radial-gradient(circle at 50% 45%, transparent 52%, rgba(8, 6, 10, 0.42) 100%);
+  pointer-events: none;
+}
+
+/* Archival cotton paper texture for love letter and invitation */
+.archival-paper {
+  background-color: #F6F0E6;
+  background-image:
+    radial-gradient(ellipse at 20% 10%, rgba(217, 182, 117, 0.09), transparent 55%),
+    radial-gradient(ellipse at 85% 90%, rgba(184, 74, 94, 0.05), transparent 55%);
+  color: #221C19;
+}
+
+/* Compositor-only gentle ambient dust motes */
+@keyframes driftMote {
+  0% {
+    transform: translate3d(0, 0, 0) scale(0.9);
+    opacity: 0;
+  }
+  20% {
+    opacity: 0.65;
+  }
+  80% {
+    opacity: 0.45;
+  }
+  100% {
+    transform: translate3d(24px, -90px, 0) scale(1.1);
+    opacity: 0;
+  }
+}
+
+@keyframes gentleFadeUp {
+  from {
+    opacity: 0.98;
+    transform: translate3d(0, 10px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes slowZoom {
+  from {
+    transform: scale(1.0);
+  }
+  to {
+    transform: scale(1.055);
+  }
+}
+
+.animate-mote {
+  animation: driftMote var(--mote-dur, 14s) ease-in-out var(--mote-delay, 0s) infinite;
+}
+
+.animate-fade-up {
+  animation: gentleFadeUp 650ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-slow-zoom {
+  animation: slowZoom 22s ease-out forwards;
+}
+
+/* 3D card flip for Chapter 3 Keepsake Match */
+.card-perspective {
+  perspective: 900px;
+}
+
+.card-inner {
+  transform-style: preserve-3d;
+  transition: transform 480ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.card-inner.is-flipped {
+  transform: rotateY(180deg);
+}
+
+.card-face {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.card-face-back {
+  transform: rotateY(180deg);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-mote,
+  .animate-fade-up,
+  .animate-slow-zoom,
+  .curtain-open-left,
+  .curtain-open-right {
+    animation: none !important;
+    transform: none !important;
+    opacity: 1 !important;
+  }
+  .card-inner {
+    transition-duration: 120ms;
+  }
+}
+
+/* Burgundy Theatre Finale Curtains */
+@keyframes curtainPartLeft {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-102%, 0, 0);
+  }
+}
+
+@keyframes curtainPartRight {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(102%, 0, 0);
+  }
+}
+
+.curtain-open-left {
+  animation: curtainPartLeft 1600ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.curtain-open-right {
+  animation: curtainPartRight 1600ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.theatre-curtain-fabric {
+  background:
+    repeating-linear-gradient(
+      90deg,
+      rgba(22, 3, 10, 0.92) 0px,
+      rgba(68, 13, 30, 0.96) 24px,
+      rgba(42, 7, 18, 0.94) 48px,
+      rgba(16, 2, 7, 0.94) 68px
+    );
+}

@@ -1,0 +1,6 @@
+{
+  "name": "Before I Ask",
+  "description": "A cinematic, five-chapter interactive romantic proposal experience with personalized challenges, keepsakes, a wax-sealed love letter, and a shareable customization studio.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
